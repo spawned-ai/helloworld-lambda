@@ -1,6 +1,4 @@
-/bootstrap
-/helloworld-lambda
 *.zip
-*.test
-*.out
+__pycache__/
+*.pyc
 .DS_Store

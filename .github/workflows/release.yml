@@ -20,24 +20,14 @@ env:
   IMAGE: ghcr.io/spawned-ai/helloworld-lambda
 
 jobs:
-  # Builds the provided.al2023 zip artifact (the default Lambda deploy unit).
+  # Builds the zip artifact (the default Lambda deploy unit for python3.13).
   lambda-zip:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-go@v5
-        with:
-          go-version: '1.24'
-
-      - name: Build bootstrap (linux/arm64)
-        run: |
-          VERSION="${GITHUB_REF_NAME}"
-          CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build \
-            -trimpath \
-            -ldflags="-s -w -X main.imageRef=${IMAGE}:${VERSION} -X main.version=${VERSION}" \
-            -o bootstrap .
-          zip -j helloworld-lambda.zip bootstrap
+      - name: Package zip
+        run: zip -j helloworld-lambda.zip lambda_function.py
 
       - uses: actions/upload-artifact@v4
         with:
@@ -89,8 +79,5 @@ jobs:
           push: ${{ github.event_name != 'pull_request' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          build-args: |
-            IMAGE_REF=${{ env.IMAGE }}:${{ steps.meta.outputs.version }}
-            VERSION=${{ steps.meta.outputs.version }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
