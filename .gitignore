@@ -1,0 +1,6 @@
+/bootstrap
+/helloworld-lambda
+*.zip
+*.test
+*.out
+.DS_Store

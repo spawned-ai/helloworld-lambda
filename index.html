@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Hello from Spawned</title>
+    <style>
+      :root {
+        --bg: #090909;
+        --surface: #1c1c1c;
+        --surface-inset: #161616;
+        --text-heading: #e0e0e0;
+        --text-muted: #c7c7c7;
+        --text-secondary: #999999;
+        --text-tertiary: #777777;
+        --divider: rgba(255, 255, 255, 0.06);
+        --sky: #a8c6fe;
+        --success: #16b06a;
+      }
+
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+
+      body {
+        background: var(--bg);
+        color: var(--text-heading);
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", Roboto, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 32px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      main { width: 100%; max-width: 640px; }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 64px;
+        font-size: 14px;
+        letter-spacing: 0.01em;
+      }
+      .brand svg { width: 22px; height: 22px; color: var(--text-muted); }
+      .brand-name { color: var(--text-muted); font-weight: 500; }
+
+      h1 {
+        font-weight: 400;
+        font-size: clamp(32px, 4.5vw, 56px);
+        letter-spacing: -0.03em;
+        line-height: 1.0;
+        margin: 0 0 20px 0;
+        color: var(--text-heading);
+        text-wrap: balance;
+      }
+
+      .sub {
+        color: var(--text-secondary);
+        font-size: 16px;
+        max-width: 52ch;
+        margin: 0 0 40px 0;
+      }
+
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 24px;
+        font-size: 13px;
+        color: var(--text-tertiary);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--success);
+        box-shadow: 0 0 0 3px rgba(22, 176, 106, 0.18);
+      }
+
+      .card {
+        background: var(--surface);
+        border-radius: 6px;
+        font-family: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas,
+          monospace;
+        font-size: 13px;
+        overflow: hidden;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 110px 1fr;
+        gap: 16px;
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--divider);
+      }
+      .row:last-child { border-bottom: none; }
+      .key {
+        color: var(--text-tertiary);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-size: 11px;
+        font-weight: 500;
+        align-self: center;
+      }
+      .val { color: var(--text-muted); word-break: break-all; }
+
+      .footer {
+        margin-top: 40px;
+        color: var(--text-tertiary);
+        font-size: 13px;
+      }
+      .footer a {
+        color: var(--text-secondary);
+        text-decoration: none;
+        border-bottom: 1px solid var(--divider);
+        transition: color 120ms ease, border-color 120ms ease;
+      }
+      .footer a:hover {
+        color: var(--sky);
+        border-bottom-color: var(--sky);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="brand">
+        <svg viewBox="0 0 417.67 417.67" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M207.65,364.42c-86.54,0-156.95-70.4-156.95-157s70.41-156.95,157-156.95A155.92,155.92,0,0,1,298,79.09l.11.07c41,26.36,66.52,75.5,66.54,128.25v.13c0,52.74-25.52,101.88-66.54,128.25a.41.41,0,0,0-.11.07A155.93,155.93,0,0,1,207.65,364.42Zm24.13-291c-65.52,0-118.82,60.12-118.82,134s53.3,134,118.82,134a108.48,108.48,0,0,0,58.34-17.26l.12-.08A143.31,143.31,0,0,0,350.6,207.53v-.12A143.3,143.3,0,0,0,290.24,90.79l-.12-.09A108.55,108.55,0,0,0,231.78,73.45Z"
+          />
+        </svg>
+        <span class="brand-name">Spawned</span>
+      </div>
+
+      <div class="status"><span class="dot"></span><span>Lambda is up</span></div>
+      <h1>Hello from your lambda.</h1>
+      <p class="sub">
+        This is the Spawned hello-world function. If you see this page, the
+        Lambda is deployed and the route is reachable. Replace it with your
+        application.
+      </p>
+
+      <div class="card">
+        <div class="row"><div class="key">Function</div><div class="val">{{ .Function }}</div></div>
+        <div class="row"><div class="key">Image</div><div class="val">{{ .Image }}</div></div>
+        <div class="row"><div class="key">Region</div><div class="val">{{ .Region }}</div></div>
+        <div class="row"><div class="key">Request</div><div class="val">{{ .RequestID }}</div></div>
+        <div class="row"><div class="key">Time</div><div class="val">{{ .Time }}</div></div>
+        <div class="row"><div class="key">Server</div><div class="val">{{ .Server }}</div></div>
+        {{ range .Env }}<div class="row"><div class="key">{{ .Key }}</div><div class="val">{{ .Value }}</div></div>
+        {{ end }}
+      </div>
+
+      <p class="footer">
+        Deployed on <a href="https://spawned.ai">spawned.ai</a>
+      </p>
+    </main>
+  </body>
+</html>
